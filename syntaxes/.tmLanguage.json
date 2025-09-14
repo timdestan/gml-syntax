@@ -1,0 +1,97 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "GML",
+	"scopeName": "source.gml",
+	"patterns": [
+		{
+			"include": "#comments"
+		},
+		{
+			"include": "#tokenList"
+		},
+		{
+			"include": "#functions"
+		},
+		{
+			"include": "#arrays"
+		},
+		{
+			"include": "#binders"
+		},
+		{
+			"include": "#variables"
+		},
+		{
+			"include": "#numbers"
+		}
+	],
+	"repository": {
+		"comments": {
+			"name": "comment.line.percentage",
+			"match": "\\%.*$"
+		},
+		"tokenList": {
+			"name": "string.quoted.double",
+			"begin": "\"",
+			"end": "\"",
+			"patterns": [
+				{
+					"name": "constant.character.escape.",
+					"match": "\\."
+				}
+			]
+		},
+		"numbers": {
+			"name": "constant.numeric",
+			"match": "(\\+|-)?\\d+([.](\\d+)?)?([eE](\\+|-)?\\d+)?"
+		},
+		"variables": {
+			"name": "variable.name.gml",
+			"match": "[a-zA-Z_][a-zA-Z0-9_]*"
+		},
+		"binders": {
+			"name": "variable.name.gml",
+			"match": "/[a-zA-Z_][a-zA-Z0-9_]*"
+		},
+		"functions": {
+			"name": "meta.function",
+			"begin": "{",
+			"end": "}",
+			"beginCaptures": {
+				"0": {
+					"name": "punctuation.begin.bracket.curly"
+				}
+			},
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.end.bracket.curly"
+				}
+			},
+			"patterns": [
+				{
+					"include": "#tokens"
+				}
+			]
+		},
+		"arrays": {
+			"name": "meta.array",
+			"begin": "[",
+			"end": "]",
+			"beginCaptures": {
+				"0": {
+					"name": "punctuation.begin.bracket.square"
+				}
+			},
+			"endCaptures": {
+				"0": {
+					"name": "punctuation.end.bracket.square"
+				}
+			},
+			"patterns": [
+				{
+					"include": "#tokens"
+				}
+			]
+		}
+	}
+}

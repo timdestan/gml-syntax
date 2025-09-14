@@ -1,0 +1,34 @@
+{
+  "name": "gml-syntax",
+  "displayName": "GML Syntax",
+  "description": "Syntax highlighting for GML, a simple functional programming language for graphics",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.103.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "gml",
+        "aliases": [
+          "GML",
+          ""
+        ],
+        "extensions": [
+          ".gml"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "gml",
+        "scopeName": "source.gml",
+        "path": "./syntaxes/.tmLanguage.json"
+      }
+    ]
+  }
+}
